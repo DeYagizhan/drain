@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#071710">
+<meta name="apple-mobile-web-app-title" content="DRAIN">
+<link rel="apple-touch-icon" href="./icon.png">
+<title>DRAIN</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./src/styles.css">
+<main>
+<header>
+<b>
+<img class="brandmark" src="./icon.png" alt="">
+<span class="wordmark">DRAIN<small>Train to failure!</small>
+</span>
+</b>
+<select id="person" hidden aria-hidden="true">
+</select>
+</header>
+<section id="training">
+<div class="weekBar">
+<button id="previousWeek" aria-label="Önceki hafta">‹</button>
+<button id="thisWeek" title="Bu haftaya dön">
+<span id="weekLabel">
+</span>
+</button>
+<button id="followingWeek" aria-label="Sonraki hafta">›</button>
+</div>
+<nav id="days" aria-label="Haftanın günleri">
+</nav>
+<section id="hero" class="hero">
+</section>
+<section id="sessionBar" hidden>
+<div>
+<small id="sessionCaption">Antrenman süresi</small>
+<strong id="sessionClock">
+</strong>
+</div>
+<button id="startSession">Antrenmana başla</button>
+</section>
+<div class="section">
+<h2>Hareketler</h2>
+<button id="edit">Programı düzenle</button>
+</div>
+<div id="list">
+</div>
+<details class="card" id="cardioPane">
+<summary id="cardioTitle">Kardiyo ekle</summary>
+<label>Tür <select id="cardioType">
+<option value="Tempolu yürüyüş">Koşu bandı · yürüyüş</option>
+<option>Koşu bandı · koşu</option>
+<option>Sabit bisiklet · hafif</option>
+<option>Eliptik · orta</option>
+</select>
+</label>
+<details id="cardioGuide">
+<summary>Hareket açıklaması</summary>
+<figure class="cardioVisual">
+<img id="cardioDemo" alt="">
+<figcaption>
+<strong id="cardioMuscles">
+</strong>
+<p id="cardioCue">
+</p>
+</figcaption>
+</figure>
+</details>
+<div class="toolrow">
+<div id="beltFields">
+<fieldset class="beltWheel">
+<legend>Hız</legend>
+<select aria-label="Hız hızlı seçim" id="beltSpeedWheel">
+<option value="">Seç…</option>
+<option value="3">3 km/sa</option>
+<option value="4.5">4,5 km/sa</option>
+<option value="5">5 km/sa</option>
+<option value="6">6 km/sa</option>
+<option value="7.5">7,5 km/sa</option>
+<option value="9">9 km/sa</option>
+<option value="10.5">10,5 km/sa</option>
+<option value="12">12 km/sa</option>
+</select>
+<div class="fine">
+<button type="button" aria-label="Hız azalt" id="beltSpeedDown">−</button>
+<input required type="number" step="any" max="40" min="0.1" inputmode="decimal" aria-label="Hız (km/sa)" id="beltSpeed">
+<button type="button" aria-label="Hız artır" id="beltSpeedUp">+</button>
+</div>
+<small>km/sa</small>
+</fieldset>
+<fieldset class="beltWheel">
+<legend>Eğim</legend>
+<select aria-label="Eğim hızlı seçim" id="beltGradeWheel">
+<option value="">Seç…</option>
+<option value="0">0 %</option>
+<option value="3">3 %</option>
+<option value="6">6 %</option>
+<option value="9">9 %</option>
+<option value="12">12 %</option>
+<option value="15">15 %</option>
+</select>
+<div class="fine">
+<button type="button" aria-label="Eğim azalt" id="beltGradeDown">−</button>
+<input required type="number" step="any" max="40" min="0" inputmode="decimal" aria-label="Eğim (%)" id="beltGrade">
+<button type="button" aria-label="Eğim artır" id="beltGradeUp">+</button>
+</div>
+<small>%</small>
+</fieldset>
+</div>
+<button id="lessMinutes">−5 dk</button>
+<strong id="minutes">
+</strong>
+<button id="moreMinutes">+5 dk</button>
+<button id="saveMinutes">Kaydet</button>
+<p id="energyPreview" aria-live="polite">
+</p>
+</div>
+</details>
+<div id="finishSlot">
+</div>
+<details id="strengthPane" class="card">
+<summary>Ağırlık antrenmanı süresi</summary>
+<label>Kardiyo hariç dakika <input type="number" id="strengthMin" min="0" max="1440">
+</label>
+<button id="saveStrength">Süreyi kaydet</button>
+</details>
+</section>
+<section id="histPanel" class="historyPanel" hidden>
+<h1>Geçmiş</h1>
+<div id="histList">
+</div>
+</section>
+<section id="profilePanel" class="profilePanel" hidden>
+<h1>Profil</h1>
+<article>
+<h2>Haftalık özet</h2>
+<label>Hafta <select id="reportWeek">
+</select>
+</label>
+<div id="report">
+</div>
+<a id="weeklyReminder" href="./pazartesi.ics" type="text/calendar">Pazartesi hatırlatıcısını takvime ekle</a>
+</article>
+<article>
+<label>Boy (cm) <input type="number" min="1" max="300" id="heightCm">
+</label>
+<button id="heightSave">Boyu kaydet</button>
+</article>
+<article id="offlineState">Çevrimdışı kullanım hazırlanıyor…</article>
+<article>
+<div class="identity">
+<label class="portrait" title="Profil fotoğrafı seç">
+<span id="initial">
+</span>
+<img id="avatar" alt="" hidden>
+<input id="photoInput" type="file" accept="image/*" aria-label="Profil fotoğrafını değiştir">
+</label>
+<div>
+<small>Profil fotoğrafı</small>
+<br>
+<strong id="profileName">
+</strong>
+<p id="profileStats">
+</p>
+<small>BU HAFTA</small>
+<div id="weekStrip" aria-label="Bu haftanın kayıtlı günleri">
+</div>
+</div>
+</div>
+<output id="photoStatus" aria-live="polite">
+</output>
+</article>
+<article class="measureCard">
+<h2>Diyetisyen ölçümleri</h2>
+<form id="measureForm">
+<label>Ölçüm tarihi<input required type="date" id="measureDate">
+</label>
+<label>Vücut yağı (%)<input required type="number" step="any" min="0.1" max="100" id="bodyFat">
+</label>
+<label>Yağ kütlesi (kg, isteğe bağlı)<input type="number" step="any" min="0" max="500" id="fatMass">
+</label>
+<label>Rapor fotoğrafı (isteğe bağlı)<input type="file" accept="image/*" id="measureFile">
+</label>
+<button>Ölçümü kaydet</button>
+<output id="measureMsg">
+</output>
+</form>
+<div id="measureList">
+</div>
+</article>
+<article>
+<h2>Kilo takibi</h2>
+<form id="weightForm">
+<label for="weightInput">Bugünkü kilon (kg)</label>
+<div class="massRow">
+<input id="weightInput" type="text" inputmode="decimal" placeholder="Örn. 69,5" maxlength="7" required>
+<button type="submit">Kaydet</button>
+</div>
+<output id="massStatus" aria-live="polite">
+</output>
+</form>
+<div id="massHistory">
+</div>
+</article>
+<details class="card">
+<summary>Profil kayıtlarını aktar</summary>
+<p>Yedek dosyana antrenmanlar, fotoğraf, kilo geçmişi, program ve hareket tercihlerin eklenir. Dolu bir profile aktarırken mevcut fotoğraf ve tercihler korunur. Aynı gün ve harekette mevcut kayıt korunur.</p>
+<div class="toolrow">
+<button id="download">Kayıtları indir</button>
+<label>Dosyadan al <input type="file" id="upload" accept=".json,application/json">
+</label>
+</div>
+<output id="transfer">
+</output>
+</details>
+</section>
+<nav class="dock" aria-label="Ana menü">
+<button type="button" data-tab="0" aria-current="page">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12"/>
+</svg>Antrenman</button>
+<button type="button" data-tab="1" >
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="8"/>
+<path d="M12 7v5l3 2"/>
+</svg>Geçmiş</button>
+<button type="button" data-tab="2" >
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="8" r="3.4"/>
+<path d="M5 20c0-7 14-7 14 0"/>
+</svg>Profil</button>
+</nav>
+<dialog id="manager">
+<div class="toolrow">
+<h2 id="managerTitle">
+</h2>
+<button id="closeManager">Kapat</button>
+</div>
+<input type="search" id="search" placeholder="Hareket ara" aria-label="Hareket ara">
+<output id="message" aria-live="polite">
+</output>
+<div id="catalog">
+</div>
+</dialog>
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+<div id="intro">
+<img id="welcomeLogo" alt="">
+<small>DRAIN</small>
+<h1 id="welcomeTitle">Train to failure!</h1>
+<p>Antrenmanlarını, ölçümlerini ve haftalık ilerlemeni bir arada takip et.</p>
+<button class="primary" id="beginSetup">Profilimi oluştur</button>
+</div>
+<form id="setup" hidden>
+<h2>Profilini oluştur</h2>
+<label>Adın<input id="givenName" type="text" autocomplete="given-name" required maxlength="50">
+</label>
+<div class="setupGrid">
+<label>Boy (cm)<input id="setupHeight" type="number" required min="1" max="300" step="any">
+</label>
+<label>Kilo (kg)<input id="setupWeight" type="number" required min="1" max="700" step="any">
+</label>
+<label>Yaş<input id="setupAge" type="number" required min="1" max="120">
+</label>
+<label>Yağ oranı (%) · isteğe bağlı<input id="setupFat" type="number" min="0.1" max="100" step="any">
+</label>
+</div>
+<h2>Antrenman programını ayarla</h2>
+<select id="setupPlan" aria-label="Haftalık antrenman programı">
+<option value="max">Hipertrofi Max · 5 gün</option>
+<option value="full">Tüm Vücut · 3 gün</option>
+<option value="split">Üst / Alt Vücut · 4 gün</option>
+</select>
+<p id="planPreview">
+</p>
+<button class="primary">DRAIN’e başla</button>
+<output id="setupError">
+</output>
+</form>
+</dialog>
+</main>
+<script src="./src/catalog.js"></script>
+<script src="./assets/motions-0.js"></script>
+<script src="./assets/motions-20.js"></script>
+<script src="./assets/motions-40.js"></script>
+<script src="./assets/motions-60.js"></script>
+<script src="./assets/motions-80.js"></script>
+<script src="./assets/motions-100.js"></script>
+<script src="./assets/cardio.js"></script>
+<script src="./src/anatomy.js"></script>
+<script src="./src/app.js"></script>
+</html>
